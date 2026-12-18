@@ -130,6 +130,35 @@ cc_prebuilt_library_shared {
     system_ext_specific: true,
 }
 
+android_app_import {
+    name: "NTGallery",
+    owner: "nothing",
+    apk: "proprietary/system_ext/priv-app/NTGallery/NTGallery.apk",
+    overrides: [
+        "Glimpse",
+    ],
+    preprocessed: true,
+    presigned: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    system_ext_specific: true,
+}
+
+android_app_import {
+    name: "NTGalleryMediaProxy",
+    owner: "nothing",
+    apk: "proprietary/system_ext/priv-app/NTGalleryMediaProxy/NTGalleryMediaProxy.apk",
+    preprocessed: true,
+    presigned: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    system_ext_specific: true,
+}
+
 prebuilt_etc_xml {
     name: "vendor.noth.hardware.camera-service.xml",
     owner: "nothing",

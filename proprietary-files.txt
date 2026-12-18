@@ -4,6 +4,11 @@ system_ext/etc/permissions/privapp-permissions-NTCamera.xml
 system/etc/sysconfig/nothing-hiddenapi-package-allowlist.xml
 system_ext/lib64/libofflineproc_jni.so
 
+# Nothing Gallery
+system_ext/etc/sysconfig/com.nothing.gallery.xml
+system_ext/priv-app/NTGallery/NTGallery.apk;OVERRIDES=Glimpse;PRESIGNED
+system_ext/priv-app/NTGalleryMediaProxy/NTGalleryMediaProxy.apk;PRESIGNED
+
 # Nothing Camera algorithm service
 # Pinned: its interface changed in stock 17.0, so it has to move together with
 # NTCamera.apk.

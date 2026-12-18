@@ -8,14 +8,14 @@ PRODUCT_PACKAGES += \
     libntcam_session_shim \
     ntcam_offlineproc \
     libofflineproc_shim \
-    CameraReviewTrampoline \
-    NothingGallery
+    CameraReviewTrampoline
 
 PRODUCT_COPY_FILES += \
     vendor/nothing/camera/configs/init.nothing.camera.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.nothing.camera.rc
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     persist.vendor.camera.privapp.list=com.nothing.camera \
-    ro.com.google.lens.oem_camera_package=com.nothing.camera
+    ro.com.google.lens.oem_camera_package=com.nothing.camera \
+    ro.com.google.lens.oem_image_package=com.nothing.gallery
 
 $(call inherit-product, vendor/nothing/camera/camera-vendor.mk)
