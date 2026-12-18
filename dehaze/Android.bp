@@ -1,0 +1,18 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// NTCamera 17.0 still has the libdehaze.so wrapper but not the engine behind
+// it, and stock does not ship it elsewhere. This is the one from 16.0.01.27.00.
+cc_prebuilt_library_shared {
+    name: "libarcsoft_dehaze",
+    owner: "nothing",
+    srcs: ["libarcsoft_dehaze.so"],
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    // libmpbase.so comes from the APK
+    check_elf_files: false,
+    system_ext_specific: true,
+}

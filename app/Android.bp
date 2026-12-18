@@ -22,6 +22,7 @@ android_app_import {
         "androidx.window.sidecar",
     ],
     required: [
+        "libarcsoft_dehaze",
         "libofflineproc_jni",
         "libofflineproc_shim",
         "ntcam_offlineproc",

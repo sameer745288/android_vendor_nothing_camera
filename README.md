@@ -59,6 +59,7 @@ blobs that belong to the device.
 | Path | |
 |---|---|
 | `NTCamera.apk` | stored with Git LFS (`git lfs pull` after cloning). Built from `app/Android.bp` (symlinked APK) with build-time dexpreopt disabled. See `patches/NTCamera.md` for its bytecode changes. |
+| `dehaze/` | dehaze engine from NTCamera 16.0, missing in 17.0 |
 | `libcameradecision` | scene decision library NTCamera loads |
 | `libofflineproc_jni` | NTCamera's JNI for `media.offline`. Stock, linked to `libofflineproc_shim` for Nothing's classes. |
 | `offlineproc/` | `libofflineproc_shim`: `IOfflineProcService`/`IOfflineProcClient` (AIDL reconstructed from Nothing's `libcamera_client`, same transaction codes and vtables) plus `OfflineParameters` and `OfflineProcClient` with Nothing's object layout. `ntcam_offlineproc`: lazy `media.offline` service. |
