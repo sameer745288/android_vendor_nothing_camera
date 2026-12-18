@@ -5,7 +5,6 @@
 
 PRODUCT_PACKAGES += \
     NTCamera \
-    libntcam_client \
     libntcam_session_shim \
     ntcam_offlineproc \
     libofflineproc_shim \
