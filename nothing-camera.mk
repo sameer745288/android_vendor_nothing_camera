@@ -9,7 +9,6 @@ PRODUCT_PACKAGES += \
     NTCamera \
     libntcam_client \
     libntcam_session_shim \
-    libglyph_lights_shim \
     ntcam_offlineproc \
     libofflineproc_shim \
     CameraReviewTrampoline \
