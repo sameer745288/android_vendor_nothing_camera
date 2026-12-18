@@ -22,6 +22,31 @@ vendor/etc/camera/NdotFont/Ndot-55.otf
 vendor/etc/camera/Robotofont/Roboto-55.ttf
 vendor/etc/camera/SansCJKFont/NotoSansCJK.ttc
 
+# Photo filters new in 17.0, the others are in the device vendor tree
+vendor/etc/camera/filter/amber/config.json
+vendor/etc/camera/filter/amber/content.json
+vendor/etc/camera/filter/amber/effect_content.json
+vendor/etc/camera/filter/amber/filter_effect3.fs
+vendor/etc/camera/filter/amber/filter_effect3.vs
+vendor/etc/camera/filter/amber/filter.png
+vendor/etc/camera/filter/amber/params.json
+vendor/etc/camera/filter/analog/config.json
+vendor/etc/camera/filter/analog/content.json
+vendor/etc/camera/filter/analog/effect_content.json
+vendor/etc/camera/filter/analog/filter_effect3.fs
+vendor/etc/camera/filter/analog/filter_effect3.vs
+vendor/etc/camera/filter/analog/filter.png
+vendor/etc/camera/filter/analog/params.json
+vendor/etc/camera/filter/chrome/config.json
+vendor/etc/camera/filter/chrome/content.json
+vendor/etc/camera/filter/chrome/effect_content.json
+vendor/etc/camera/filter/chrome/filter_effect3.fs
+vendor/etc/camera/filter/chrome/filter_effect3.vs
+vendor/etc/camera/filter/chrome/filter.png
+vendor/etc/camera/filter/chrome/params.json
+vendor/etc/camera/filter/disco/disco-lut.png
+vendor/etc/camera/filter/disco/disco.png
+
 # Scene decision library loaded by NTCamera
 vendor/lib64/libcameradecision.so
 
