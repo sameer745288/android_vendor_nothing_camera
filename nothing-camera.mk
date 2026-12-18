@@ -3,8 +3,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-$(call soong_config_set,camera,package_name,com.nothing.camera)
-
 PRODUCT_PACKAGES += \
     NTCamera \
     libntcam_client \
