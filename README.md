@@ -58,7 +58,8 @@ blobs that belong to the device.
 
 | Path | |
 |---|---|
-| `NTCamera.apk` | stored with Git LFS (`git lfs pull` after cloning). Built from `app/Android.bp` (symlinked APK) so it is dexpreopted like stock. See `patches/NTCamera.md` for its bytecode changes. |
+| `NTCamera.apk` | stored with Git LFS (`git lfs pull` after cloning). Built from `app/Android.bp` (symlinked APK) with build-time dexpreopt disabled. See `patches/NTCamera.md` for its bytecode changes. |
+| `libcameradecision` | scene decision library NTCamera loads |
 | `libofflineproc_jni` | NTCamera's JNI for `media.offline`. Stock, linked to `libofflineproc_shim` for Nothing's classes. |
 | `offlineproc/` | `libofflineproc_shim`: `IOfflineProcService`/`IOfflineProcClient` (AIDL reconstructed from Nothing's `libcamera_client`, same transaction codes and vtables) plus `OfflineParameters` and `OfflineProcClient` with Nothing's object layout. `ntcam_offlineproc`: lazy `media.offline` service. |
 | `NTGallery.apk`, `NTGalleryMediaProxy.apk` | stock and unmodified, with Nothing's signature. `NTGallery.apk` is stored with Git LFS. Replaces Glimpse. |
@@ -81,10 +82,10 @@ the camera holds it.
 ./extract-files.py <path to Nothing OS dump>   # regenerates makefiles too
 ```
 
-`NTCamera.apk` (patched) and the `vendor.noth.hardware.camera` service files are
-pinned by SHA1 in `proprietary-files.txt`, so extract-utils keeps the copies in
-this repo. Stock 17.0 changed the service interface: update both together. Drop
-the pins and re-apply `patches/NTCamera.md` to move to a new APK.
+Everything comes from the dump. `NTCamera.apk` is pinned by the SHA1 of the stock
+and the patched file, so extract-utils keeps the patched copy in this repo. For a
+new release, refresh `patches/NTCamera-C5.0.patch` and both hashes, and take the
+`vendor.noth.hardware.camera` service files from the same release.
 
 ## Device-tree side (not in this repo)
 
@@ -137,6 +138,7 @@ stale capture queue entries left by earlier builds.
 
 ## Credits
 
+- Fuzail Mansuri - NTCamera 17.0 port (`fuzailmansuri/vendor_nothing_camera`)
 - Omkar Chandorkar - repository layout, extract-utils
   camera module and the libcamera_client shim approach, from
   [ThankYouMario/proprietary_vendor_nothing_camera@b61fb25c76](https://github.com/ThankYouMario/proprietary_vendor_nothing_camera/commit/b61fb25c762a8101420f243772b089e1b6d6c0aa)

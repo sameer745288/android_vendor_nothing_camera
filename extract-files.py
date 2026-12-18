@@ -11,6 +11,9 @@ from extract_utils_camera.module import ExtractUtilsCameraModule
 
 
 blob_fixups: blob_fixups_user_type = {
+    # See patches/NTCamera.md
+    'system_ext/priv-app/NTCamera/NTCamera.apk': blob_fixup()
+        .apktool_patch('patches/NTCamera-C5.0.patch'),
     # Stock finds these classes in Nothing's libcamera_client
     'system_ext/lib64/libofflineproc_jni.so': blob_fixup()
         .add_needed('libofflineproc_shim.so'),
