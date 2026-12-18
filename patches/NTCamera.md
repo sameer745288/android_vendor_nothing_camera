@@ -1,6 +1,6 @@
 # NTCamera bytecode changes
 
-The shipped `NTCamera.apk` (16.0.01.25.00) differs from Nothing's build in
+The shipped `NTCamera.apk` (16.0.01.27.00) differs from Nothing's build in
 `classes4.dex` and `classes5.dex`. Each change in `classes4.dex` wraps a call that reaches Nothing OS framework code
 in a `catch java.lang.Error`, so a `NoClassDefFoundError`/`LinkageError` on a
 non-Nothing framework degrades the feature instead of crashing the camera:

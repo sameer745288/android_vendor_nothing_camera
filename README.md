@@ -1,6 +1,6 @@
-# Nothing Camera for Nothing Phone (3a)
+# Nothing Camera and Gallery for Nothing Phone (3a)
 
-Nothing Camera (`com.nothing.camera`) for the Nothing Phone (3a) / (3a) Pro
+Nothing Camera (`com.nothing.camera`) and Nothing Gallery (`com.nothing.gallery`) for the Nothing Phone (3a) / (3a) Pro
 (asteroids), as a drop-in extract-utils vendor repository.
 Clone to `vendor/nothing/camera` and run `git lfs pull`.
 
@@ -14,8 +14,8 @@ Clone to `vendor/nothing/camera` and run `git lfs pull`.
 $(call inherit-product-if-exists, vendor/nothing/camera/nothing-camera.mk)
 ```
 
-Both are optional includes, so the device still builds without this repo
-(Aperture keeps working, Nothing Camera is simply absent).
+The device tree still builds without this repo, but no camera app works then:
+the patched camera provider needs `libntcam_session_shim.so` from here to start.
 
 ## Requirements
 
@@ -59,9 +59,9 @@ blobs that belong to the device.
 | Path | |
 |---|---|
 | `NTCamera.apk` | stored with Git LFS (`git lfs pull` after cloning). Built from `app/Android.bp` (symlinked APK) so it is dexpreopted like stock. See `patches/NTCamera.md` for its bytecode changes. |
-| `libofflineproc_jni` | NTCamera's JNI for `media.offline` |
+| `libofflineproc_jni` | NTCamera's JNI for `media.offline`. Stock, linked to `libofflineproc_shim` for Nothing's classes. |
 | `offlineproc/` | `libofflineproc_shim`: `IOfflineProcService`/`IOfflineProcClient` (AIDL reconstructed from Nothing's `libcamera_client`, same transaction codes and vtables) plus `OfflineParameters` and `OfflineProcClient` with Nothing's object layout. `ntcam_offlineproc`: lazy `media.offline` service. |
-| `libntcam_client` | system_ext client library `libofflineproc_jni` links against |
+| `NTGallery.apk`, `NTGalleryMediaProxy.apk` | stock and unmodified, with Nothing's signature. `NTGallery.apk` is stored with Git LFS. Replaces Glimpse. |
 | `shims/libntcam_session_shim` | prebuilt, see below |
 | `vendor.noth.hardware.camera-service` | Nothing's algorithm HAL (`INtCamService`), run in `hal_camera_default` (QTI camera provider domain) |
 | `sepolicy/` | Mirrors the stock policy for the above, plus the `platform_app`/`platform_app_36` client rules |
@@ -81,10 +81,10 @@ the camera holds it.
 ./extract-files.py <path to Nothing OS dump>   # regenerates makefiles too
 ```
 
-`NTCamera.apk`, `libofflineproc_jni`, `libntcam_client` and
-`libQnnHtpV73Stub` are not in stock firmware and are pinned by SHA1 in
-`proprietary-files.txt`, so extract-utils keeps the copies in this repo.
-Drop the pin and re-apply `patches/NTCamera.md` to move to a new APK.
+`NTCamera.apk` (patched) and the `vendor.noth.hardware.camera` service files are
+pinned by SHA1 in `proprietary-files.txt`, so extract-utils keeps the copies in
+this repo. Stock 17.0 changed the service interface: update both together. Drop
+the pins and re-apply `patches/NTCamera.md` to move to a new APK.
 
 ## Device-tree side (not in this repo)
 
