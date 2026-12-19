@@ -1,13 +1,16 @@
 # NTCamera changes
 
-`NTCamera.apk` is 17.0.00.78.04 (170007804) from Asteroids_C5.0-261106-1007 with
-`NTCamera-C5.0.patch` applied. Patch and patched APK come from
-`fuzailmansuri/vendor_nothing_camera` (`a664976`).
+`NTCamera.apk` is 17.0.01.11.01 (170011101) from Asteroids_C5.0-261209-1815 with
+`NTCamera-C5.0.patch` applied. The stock APK comes from Nothing's official
+incremental OTA from 261106-1007, applied to the 261106-1007 full OTA; the
+resulting images match nothing_archive's published SHA256. The patch is the one
+from `fuzailmansuri/vendor_nothing_camera` (`bcdf64d`), only moved to the new
+line numbers.
 
 | File | SHA1 |
 |---|---|
-| Stock APK | `8ca1c7afb3154d57f0d879520e69f4091ac9a441` |
-| Patched APK | `5d3a69b33738e9aab66f8c5bb42e3dfec8952723` |
+| Stock APK | `b732cd70c1adcaeaf55c861072745dde4d5fd6c6` |
+| Patched APK | `e0c6a840ebc1429cfb4c1bfedfd359086710280b` |
 
 | Method | Change |
 |---|---|

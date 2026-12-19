@@ -1,5 +1,5 @@
 # Nothing Camera
-system_ext/priv-app/NTCamera/NTCamera.apk;EXTRACT_ONLY|8ca1c7afb3154d57f0d879520e69f4091ac9a441|5d3a69b33738e9aab66f8c5bb42e3dfec8952723
+system_ext/priv-app/NTCamera/NTCamera.apk;EXTRACT_ONLY|b732cd70c1adcaeaf55c861072745dde4d5fd6c6|e0c6a840ebc1429cfb4c1bfedfd359086710280b
 system_ext/etc/permissions/privapp-permissions-NTCamera.xml
 system/etc/sysconfig/nothing-hiddenapi-package-allowlist.xml
 system_ext/lib64/libofflineproc_jni.so
