@@ -4,13 +4,13 @@
 `NTCamera-C5.0.patch` applied. The stock APK comes from Nothing's official
 incremental OTA from 261106-1007, applied to the 261106-1007 full OTA; the
 resulting images match nothing_archive's published SHA256. The patch is the one
-from `fuzailmansuri/vendor_nothing_camera` (`bcdf64d`), only moved to the new
-line numbers.
+from `fuzailmansuri/vendor_nothing_camera` (`bcdf64d`), moved to the new line
+numbers, plus the Glyph lights below.
 
 | File | SHA1 |
 |---|---|
 | Stock APK | `b732cd70c1adcaeaf55c861072745dde4d5fd6c6` |
-| Patched APK | `e0c6a840ebc1429cfb4c1bfedfd359086710280b` |
+| Patched APK | `7eb65fc6fe28fe86eafcff642062c726491eaf7b` |
 
 | Method | Change |
 |---|---|
@@ -25,3 +25,15 @@ Stock 17.0 already handles the other missing Nothing framework classes that
 
 The app picks its feature set from `ro.product.device`, which must be
 `Asteroids`. The device tree sets that.
+
+## Glyph lights
+
+The camera asks the lights HAL for light 106, its Glyph fill light and timer
+countdown. This ROM has no such HAL, because GlyphEngine owns the LEDs. The
+patch makes `LedController` use `CameraGlyphLights` instead of the system
+`LightsManager`. It sends the requests to GlyphEngine's `CameraLightService`,
+which draws them and gives way to AsteroidsParts.
+
+`CameraGlyphLights` is in `smali_classes2`, compiled from `patches/src`. After a
+change, compile it against the platform's `framework.jar` with `javac`, `d8
+--min-api 36` and `baksmali`, and replace the two new files in the patch.
